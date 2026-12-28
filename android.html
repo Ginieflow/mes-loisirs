@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mes Loisirs</title>
+<meta name="apple-mobile-web-app-title" content="Mes Loisirs">
+<meta name="application-name" content="Mes Loisirs">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFFBF0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>if (!/Android/i.test(navigator.userAgent)) location.replace('index.html' + location.search + location.hash);</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,680&family=Figtree:wght@500;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#FFFBF0;color:#15153A;font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:500;font-size:1.0625rem;line-height:1.45;-webkit-text-size-adjust:100%}
+header{padding:max(30px,calc(env(safe-area-inset-top) + 16px)) 22px 22px;text-align:center}
+header img{width:100px;height:100px;border-radius:23px;display:block;margin:0 auto 14px}
+h1{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:680;font-size:2.1rem;line-height:1.1;letter-spacing:-.02em;margin:0}header p{margin:6px 0 0}
+main{max-width:470px;margin:0 auto;padding:0 16px calc(30px + env(safe-area-inset-bottom))}
+section{background:#fff;border:1px solid #EBDFBC;border-radius:18px;padding:20px 18px}h2{font-size:1.15rem;line-height:1.3;margin:0 0 6px;font-weight:700}
+ol{list-style:none;margin:0;padding:0}li{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid #F1E9D2}li:first-child{border:0}
+li i{flex:none;width:32px;height:32px;border-radius:50%;background:#DDB04A;color:#15153A;font-weight:700;font-style:normal;display:grid;place-items:center}li span{flex:1;min-width:0}small{display:block;font-size:.93rem;color:#5F5B4C;margin-top:2px}
+li em{flex:none;width:46px;height:46px;border-radius:13px;background:#F7EACB;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:1.5rem}
+.note{font-size:.95rem;color:#5F5B4C;margin:14px 4px 0}p{margin:0 0 12px}
+textarea{width:100%;min-height:96px;border:1.5px solid #B9BBDB;border-radius:12px;padding:12px;font:inherit;color:inherit;background:#fff}label{display:block;font-weight:700;margin:4px 0 6px}
+textarea:focus,a:focus-visible,button:focus-visible{outline:3px solid #A97716;outline-offset:2px}
+.err{color:#A8261C;font-weight:700;margin:8px 0 0}.btn{display:block;width:100%;border:0;border-radius:12px;background:#15153A;color:#fff;font:inherit;font-weight:700;padding:15px;margin-top:14px;text-align:center;text-decoration:none;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><h1>Mes Loisirs</h1><p id="sous">Une icône sur votre écran d’accueil, en quelques gestes.</p></header>
+<main>
+<section id="vLien" hidden>
+  <h2>Collez votre lien personnel</h2>
+  <p>Sur votre ordinateur, ouvrez Mes Loisirs, puis Paramètres, et touchez « Copier mon lien personnel ». Il se termine par /exec?cle=…</p>
+  <label for="champ">Votre lien</label>
+  <textarea id="champ" placeholder="https://script.google.com/…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="err"></textarea>
+  <p class="err" id="err" role="alert" hidden></p>
+  <button class="btn" id="valider">Continuer</button>
+  <p class="note">Votre lien reste sur cet appareil : il n’est envoyé nulle part.</p>
+</section>
+<section id="vAjout" hidden>
+  <div id="ios"><ol><li><i>1</i><span>Touchez le bouton <b>Partager</b> <small>S’il n’est pas visible, touchez d’abord les trois points « ••• ».</small></span><em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg></em></li><li><i>2</i><span>Choisissez <b>« Sur l’écran d’accueil »</b> <small>Faites défiler la liste si besoin.</small></span><em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg></em></li><li><i>3</i><span>Touchez <b>Ajouter</b> : l’icône apparaît sur votre écran.</span></li></ol></div>
+  <div id="sam" hidden><ol><li><i>1</i><span>Touchez la petite <b>flèche</b> à côté de la barre d’adresse</span><em><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></em></li><li><i>2</i><span>Choisissez <b>« Ajouter ce site web à l’écran Applis »</b>, puis <b>Installer</b></span></li><li><i>3</i><span>Si « Analyse d’appli recommandée » s’affiche, touchez <b>« Analyser l’appli »</b> : c’est une vérification normale de Google.</span></li><li><i>4</i><span>Glissez vers le haut pour voir toutes vos icônes, faites un <b>appui long</b> sur <b>Mes Loisirs</b>, puis <b>« Ajouter à Accueil »</b></span></li></ol></div>
+  <div id="and" hidden><ol><li><i>1</i><span>Touchez les <b>trois points</b> en haut à droite de Chrome</span><em>⋮</em></li><li><i>2</i><span>Choisissez <b>« Installer et créer un raccourci »</b> <small>ou « Ajouter à l’écran d’accueil »</small></span></li><li><i>3</i><span>Touchez <b>Installer</b>, puis encore <b>Installer</b> : l’icône apparaît sur votre écran.</span></li><li><i>4</i><span>Si « Analyse d’appli recommandée » s’affiche, touchez <b>« Analyser l’appli »</b> : c’est une vérification normale de Google.</span></li></ol></div>
+  <div id="ordi" hidden><h2>Vous êtes sur un ordinateur</h2><p>Pour avoir l’icône, ouvrez ce même lien sur votre téléphone ou votre tablette.</p><a class="btn" id="ouvrir3" href="#">Ouvrir Mes Loisirs ici</a></div>
+</section>
+<section id="vOuvre" hidden><p>Ouverture de Mes Loisirs…</p><a class="btn" id="ouvrir2" href="#">Ouvrir Mes Loisirs</a></section>
+<p class="note" id="apres" hidden>Ensuite, ouvrez toujours Mes Loisirs avec cette icône. Votre lien est personnel : ne le donnez à personne.</p>
+</main>
+<script>
+(function () {
+  var OK = /^https:\/\/script\.google\.com\/(a\/macros\/[^\/]+|macros)\/s\/[A-Za-z0-9_-]+\/exec\?cle=[A-Za-z0-9]+$/;
+  var CLE = 'mes-loisirs-lien';   // propre à Mes Loisirs : les autres fichiers Ginie Flow partagent la même adresse
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['vLien', 'vAjout', 'vOuvre'].forEach(function (v) { $(v).hidden = (v !== id); }); $('apres').hidden = id !== 'vAjout'; }
+  /* le lien est rangé après le « # » : cette partie n'est jamais envoyée au serveur */
+  function lireLien() { var m = location.hash.replace(/^#/, '').match(/(?:^|&)u=([^&]+)/); if (!m) return ''; try { var u = decodeURIComponent(m[1]); return OK.test(u) ? u : ''; } catch (e) { return ''; } }
+  function nettoyer(t) {
+    t = String(t || '').trim(); var mu = t.match(/[#&]u=([^&\s]+)/); if (mu) { try { t = decodeURIComponent(mu[1]); } catch (e) {} }
+    var m = t.match(/https:\/\/script\.google\.com\/[^\s"'<>]+/); if (!m) return ''; var u = m[0], c = (u.match(/[?&]cle=([A-Za-z0-9]+)/) || [])[1]; u = u.split(/[?#]/)[0] + (c ? '?cle=' + c : ''); return OK.test(u) ? u : '';
+  }
+  var seule = navigator.standalone === true || /[?&]app=1/.test(location.search) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches), ua = navigator.userAgent || '', android = /Android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
+  var iphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), lien = lireLien();
+  /* gardé aussi sur l'appareil : l'icône de l'écran d'accueil peut perdre le « # » */
+  try { if (lien) localStorage.setItem(CLE, lien); else lien = localStorage.getItem(CLE) || ''; } catch (e) {} if (lien && !OK.test(lien)) lien = '';
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
+  if (!lien) {
+    show('vLien'); $('champ').oninput = function () { $('err').hidden = true; };
+    $('valider').onclick = function () {
+      var u = nettoyer($('champ').value); if (!u) { $('err').textContent = 'Ce lien n’est pas complet. Copiez-le depuis « Copier mon lien personnel ».'; $('err').hidden = false; $('champ').focus(); return; }
+      try { localStorage.setItem(CLE, u); } catch (e) {} if (seule) { location.replace(u); return; } location.replace(location.pathname + '#u=' + encodeURIComponent(u)); location.reload();
+    };
+    return;
+  }
+  if (seule) { show('vOuvre'); $('sous').hidden = true; $('ouvrir2').href = lien; location.replace(lien); return; }
+  show('vAjout'); $('ios').hidden = !iphone; $('sam').hidden = !samsung; $('and').hidden = !android || samsung; $('ordi').hidden = android || iphone; $('ouvrir3').href = lien; if (!android && !iphone) $('apres').hidden = true;
+})();
+</script>
+</body>
+</html>
